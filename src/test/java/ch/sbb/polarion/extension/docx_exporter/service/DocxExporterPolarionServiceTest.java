@@ -64,7 +64,7 @@ class DocxExporterPolarionServiceTest {
     void setUp() {
         stylePackageSettings = mock(StylePackageSettings.class);
         when(stylePackageSettings.getFeatureName()).thenReturn("style-package");
-        NamedSettingsRegistry.INSTANCE.getAll().clear();
+        NamedSettingsRegistry.INSTANCE.clear();
         NamedSettingsRegistry.INSTANCE.register(List.of(stylePackageSettings));
     }
 
