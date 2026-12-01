@@ -2268,4 +2268,11 @@ class HtmlProcessorTest {
                 .language(Language.DE.name())
                 .build();
     }
+
+    @Test
+    void polarionTocAnchorBecomesTocPlaceholder() {
+        String html = "<h1>Table of contents</h1><p><a name=\"polarion-toc\"></a></p><h1>Heading</h1>";
+
+        assertEquals("<h1>Table of contents</h1><pd4ml:toc numlen=\"4\"><br/><h1>Heading</h1>", HtmlProcessor.replacePolarionTocAnchor(html));
+    }
 }

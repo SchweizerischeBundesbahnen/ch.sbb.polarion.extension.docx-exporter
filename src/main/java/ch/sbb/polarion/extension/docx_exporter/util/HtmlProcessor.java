@@ -151,6 +151,9 @@ public class HtmlProcessor {
         //Potential fix below is simple: just hide these blocks.
         html = html.replace("style=\"clear:both;\"", "style=\"clear:both;display:none;\"");
 
+        // Polarion 2612 renders the TOC macro for PDF as an anchor instead of <pd4ml:toc>
+        html = replacePolarionTocAnchor(html);
+
         // fix HTML adding closing tag for <pd4ml:toc> - JSoup requires it
         html = html.replaceAll("(<pd4ml:toc[^>]*)(>)", "$1></pd4ml:toc>");
 
@@ -1583,5 +1586,10 @@ public class HtmlProcessor {
             }
         }
 
+    }
+
+    @VisibleForTesting
+    static @NotNull String replacePolarionTocAnchor(@NotNull String html) {
+        return html.replaceAll("<p>\\s*<a name=\"polarion-toc\">\\s*</a>\\s*</p>", "<pd4ml:toc numlen=\"4\"><br/>");
     }
 }
