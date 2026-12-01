@@ -49,7 +49,7 @@ class DocxExportFunctionTest {
 
     @BeforeEach
     void beforeEach() {
-        NamedSettingsRegistry.INSTANCE.getAll().clear();
+        NamedSettingsRegistry.INSTANCE.clear();
         docxExporterPolarionService = mock(DocxExporterPolarionService.class);
         docxConverter = mock(DocxConverter.class);
         docxExportFunction = spy(new DocxExportFunction(docxExporterPolarionService, docxConverter));
@@ -70,7 +70,7 @@ class DocxExportFunctionTest {
 
     @AfterEach
     void afterEach() {
-        NamedSettingsRegistry.INSTANCE.getAll().clear();
+        NamedSettingsRegistry.INSTANCE.clear();
     }
 
     @Test
