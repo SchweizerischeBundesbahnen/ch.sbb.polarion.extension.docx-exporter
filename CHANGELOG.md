@@ -1,5 +1,44 @@
 # Changelog
 
+## [5.8.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.7.0...v5.8.0) (2026-12-02)
+
+
+### Features
+
+* add an option to fail the export when a webhook returns an error ([#492](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/492)) ([535af23](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/535af23830b1104fa724dae1f8a6ef1410773734)), closes [#491](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/491)
+* publish to JFrog instead of Maven Central ([#503](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/503)) ([9bdb82e](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/9bdb82e5ecabce327b1a51927931cbb57dcda551)), closes [#502](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/502)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @testing-library/jest-dom to v8 ([#495](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/495)) ([1d3608b](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/1d3608bb9c13a9aafda73899e804cbe0a306eaed))
+* **deps:** update dependency @trivago/prettier-plugin-sort-imports to v6.0.3 ([eae917a](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/eae917acb14b620af296f265962a29cf8226ba53))
+* **deps:** update dependency @types/node to v26.6.10 ([9958681](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/99586817e06d7f0539ffbb62baeba002bf14ee17))
+* **deps:** update dependency @types/node to v26.6.11 ([62c9952](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/62c99521cdd73f7a4fc704de79a42d7737250f18))
+* **deps:** update dependency @types/node to v26.6.7 ([1267076](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/1267076e7c8a21e1ed11892a44ce2d650c854648))
+* **deps:** update dependency @types/react to v19.3.3 ([f97f8fe](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f97f8feb4e4ec58b9ac439cc532b27306e9a765f))
+* **deps:** update dependency @vitejs/plugin-react to v6.3.0 ([b0a5b0d](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/b0a5b0d41f757c8b303133e5f02a6135d73a2883))
+* **deps:** update dependency axe-core to v4.14.1 ([3b0eeae](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/3b0eeae33efc6235547b58f86acc866208a1f8f9))
+* **deps:** update dependency com.helger:ph-css to v8.4.1 ([49f0a17](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/49f0a1737214f63d0c17613fb12d9a30765ba4d0))
+* **deps:** update dependency eslint to v10.15.0 ([af56d2c](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/af56d2c3de3e7b4ca2897d86f73dc6f477adaa0f))
+* **deps:** update dependency eslint-config-prettier to v10.1.9 ([4bb42bf](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/4bb42bf170a7d73b31fa3e2d4c6a5bebc5bbd595))
+* **deps:** update dependency jsdom to v31.0.1 ([0b427e1](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/0b427e1268889dbc8ec32914747f164e62f10849))
+* **deps:** update dependency org.apache.tika:tika-core to v3.4.0 ([8895292](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/88952925d33a05bda1f73105b3e944e5e46a8d72))
+* **deps:** update dependency playwright to v1.65.1 ([9ca2ff5](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/9ca2ff54f9c7c418fd4b1efdc7cfb346dc24e21d))
+* **deps:** update dependency prettier to v3.10.0 ([938ac19](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/938ac19872f2c4204b757e304c6fcf8332df94a3))
+* **deps:** update dependency prettier to v3.10.1 ([442d2e7](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/442d2e70c77ee5ea176da9776c1327c60ee37a35))
+* **deps:** update dependency typescript-eslint to v8.72.2 ([1192827](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/1192827163f8a28a1404b07afbc2215c0e221649))
+* **deps:** update dependency typescript-eslint to v8.73.0 ([6fd46b2](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/6fd46b29e425149c954a43334d8c8d02d0ad6a88))
+* **deps:** update dependency typescript-eslint to v8.74.0 ([5534274](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/55342743c33e065e974b67e999881f1eb9e2aca1))
+* **deps:** update dependency vite to v8.3.7 ([b0347c0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/b0347c0d65d54eae9b404fee4a0ae517e104bcce))
+* **deps:** update dependency vite to v8.3.8 ([43b1b2b](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/43b1b2b8accdca455477fd64b22a93a0e12b42e4))
+* **deps:** update dependency vite to v8.4.0 ([a280deb](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/a280debd637d8273fdfcc84a09073a45a2b98505))
+* **deps:** update npm to v12.2.3 ([52c6db5](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/52c6db598ec070c8eccf9cb78832568c60dbea1d))
+* **deps:** update vitest monorepo to v5.1.1 ([0c83f0f](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/0c83f0fc7ddf6a601a3eb3cce3597badc972b6b2))
+* **deps:** update vitest monorepo to v5.1.2 ([7e803d2](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/7e803d228b85806efd1bed9d8f7204774e1eeb29))
+* name webhooks.enabled among the supported properties ([#494](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/494)) ([65a7c48](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/65a7c48b59912e869389e1276ff9e2b9f6c0baad)), closes [#493](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/493)
+* update generic to 16.5.0 ([#501](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/501)) ([2ecaeb1](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/2ecaeb1f8a6e456e52320959c7277a125929322b))
+
 ## [5.7.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.6.0...v5.7.0) (2026-11-12)
 
 
