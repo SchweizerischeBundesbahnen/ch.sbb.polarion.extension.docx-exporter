@@ -2275,4 +2275,17 @@ class HtmlProcessorTest {
 
         assertEquals("<h1>Table of contents</h1><pd4ml:toc numlen=\"4\"><br/><h1>Heading</h1>", HtmlProcessor.replacePolarionTocAnchor(html));
     }
+
+    @Test
+    void polarionTocAnchorBecomesTocPlaceholderInTheExport() {
+        // The Polarion 2612 anchor goes the whole way: placeholder, no extra line break, and the heading behind it
+        String html = "<html><body><h1>Table of contents</h1><p><a name=\"polarion-toc\"></a></p><h1 id=\"after\">Heading</h1></body></html>";
+
+        String result = processor.processHtmlForExport(html, getExportParams(), Collections.emptyList());
+
+        String compact = TestStringUtils.removeNonsensicalSymbols(result);
+        assertTrue(compact.contains(TestStringUtils.removeNonsensicalSymbols("<p>TOC_PLACEHOLDER</p><div id=\"after\"")), result);
+        assertFalse(result.contains("polarion-toc"), result);
+        assertFalse(result.contains("pd4ml:toc"), result);
+    }
 }
