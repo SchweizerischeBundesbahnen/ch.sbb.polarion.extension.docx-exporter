@@ -165,4 +165,31 @@ describe('toolbar-injector.js', () => {
     expect(engine.destroyed).toHaveLength(0);
     errors.mockRestore();
   });
+
+  it('downloads the engine again after a download failed', async () => {
+    // The promise of the engine is shared on the page. Kept rejected, it would leave the page without a
+    // button until a full reload, after one network failure.
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+    resetInjectorGlobals();
+    await load();
+    const first = document.getElementById('common-dle-toolbar-engine') as HTMLScriptElement;
+    first.dispatchEvent(new window.Event('error'));
+    await vi.waitFor(() => expect(errors).toHaveBeenCalled());
+
+    // The next attempt waits for a navigation or a page change, rather than starting on the failure.
+    await flushPromises();
+    expect(globals().__commonDleToolbarEnginePromise).toBeUndefined();
+    expect(document.getElementById('common-dle-toolbar-engine')).toBe(first);
+
+    window.location.hash = '#/project/elibrary/wiki/Space/Other';
+    window.dispatchEvent(new window.Event('hashchange'));
+    await flushPromises();
+    const second = document.getElementById('common-dle-toolbar-engine') as HTMLScriptElement;
+    expect(second).not.toBe(first);
+    globals().CommonDleToolbarStarter = engine.stub;
+    second.dispatchEvent(new window.Event('load'));
+
+    await vi.waitFor(() => expect(configFor(LIVE_DOC_MARKER)).toBeDefined());
+    errors.mockRestore();
+  });
 });

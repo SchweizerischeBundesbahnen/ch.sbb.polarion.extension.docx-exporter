@@ -60,20 +60,25 @@
     // share, and must keep sharing, are the registries on `top`: button order and the injected
     // stylesheet are coordinated through those, not through how the script got loaded.
     const ENGINE_ID = 'common-dle-toolbar-engine';
+    // Set on the engine's script element when its download failed. The element is replaced only by the
+    // next attempt: removing it at once is a DOM change the MutationObserver below answers with another
+    // attempt, which repeats the request without pause while the server fails.
+    const ENGINE_FAILED_ATTRIBUTE = 'data-load-failed';
 
     function loadEngine() {
         if (!window.__commonDleToolbarEnginePromise) {
-            window.__commonDleToolbarEnginePromise = new Promise((resolve, reject) => {
+            const promise = new Promise((resolve, reject) => {
                 if (window.CommonDleToolbarStarter) {
                     resolve();
                     return;
                 }
                 const existing = document.getElementById(ENGINE_ID);
-                if (existing) {
+                if (existing && !existing.hasAttribute(ENGINE_FAILED_ATTRIBUTE)) {
                     existing.addEventListener('load', resolve);
                     existing.addEventListener('error', reject);
                     return;
                 }
+                existing?.remove();
                 const script = document.createElement('script');
                 script.id = ENGINE_ID;
                 script.setAttribute('src', ENGINE_SRC);
@@ -81,7 +86,17 @@
                 script.onload = resolve;
                 script.onerror = reject;
                 document.head.appendChild(script);
+            }).catch(error => {
+                // The promise is shared on the page, so a rejected one left in place would hand every
+                // later rebuild, of this extension and of the others on the engine, the same failure
+                // until a full reload.
+                if (window.__commonDleToolbarEnginePromise === promise) {
+                    window.__commonDleToolbarEnginePromise = undefined;
+                    document.getElementById(ENGINE_ID)?.setAttribute(ENGINE_FAILED_ATTRIBUTE, '');
+                }
+                throw error;
             });
+            window.__commonDleToolbarEnginePromise = promise;
         }
         return window.__commonDleToolbarEnginePromise;
     }
