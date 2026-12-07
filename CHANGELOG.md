@@ -1,5 +1,33 @@
 # Changelog
 
+## [6.0.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.8.0...v6.0.0) (2026-12-07)
+
+
+### ⚠ BREAKING CHANGES
+
+* configure the toolbar button on a new Appearance page instead of scriptInjection ([#498](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/498))
+* the extension requires Polarion 2612.
+
+### Features
+
+* build against Polarion 2612 ([#510](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/510)) ([4698613](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/4698613a6f5a86b14b706945e01641dd691b1278)), closes [#499](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/499)
+* configure the toolbar button on a new Appearance page instead of scriptInjection ([#498](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/498)) ([cd205b5](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/cd205b58378dea7295431306d52be7f1f363d9b5)), closes [#497](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/497)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @vitejs/plugin-react to v6.3.1 ([cb0b6dc](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/cb0b6dc01f1e1b8c8279e5a3cad575fccb514198))
+* **deps:** update dependency ch.sbb.polarion.extensions:ch.sbb.polarion.extension.generic to v17.0.1 ([43c62e9](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/43c62e9e1c7b131ecf6de20bf3605400cd2793cf))
+* **deps:** update dependency eslint to v10.16.0 ([#506](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/506)) ([f41a167](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f41a167c8a8e517c40fd4ab2540d1b416beb35b9))
+* **deps:** update dependency eslint-plugin-jsx-a11y-x to v0.2.1 ([b5a8211](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/b5a8211e64084cb293263dceab6c0c37053de741))
+* **deps:** update dependency globals to v17.15.0 ([e143603](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/e143603090d3c7e585a24dd87b04a4f3371b3a76))
+* **deps:** update dependency node-html-parser to v9.0.10 ([f7b76e9](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f7b76e9d4c8be0ae9871062064be0d1d564b1b39))
+* **deps:** update dependency org.awaitility:awaitility to v4.4.0 ([#508](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/508)) ([f4523a8](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f4523a865e2fe5e368e14eadc7d344e6e89a729d))
+* **deps:** update dependency playwright to v1.65.2 ([78cefae](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/78cefae60f1a343034702e7d78d46ab232829cfc))
+* **deps:** update dependency prettier to v3.10.2 ([659ed95](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/659ed9559eed9086ccef06524bde380f8f3a1a3a))
+* **deps:** update dependency vite to v8.4.1 ([e7c3773](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/e7c377343903cabc44518f4e2790d92573cd1313))
+* **deps:** update docx4j.version to v17.3.7 ([#504](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/504)) ([2ad2a04](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/2ad2a04543f200fc38ac7a1a557995b66bfcd2c8))
+
 ## [5.8.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.7.0...v5.8.0) (2026-12-02)
 
 
