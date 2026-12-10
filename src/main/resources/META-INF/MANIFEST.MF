@@ -1,6 +1,5 @@
 Bundle-Activator: ch.sbb.polarion.extension.docx_exporter.ExtensionBundleActivator
 Bundle-Name: DOCX Exporter Extension for Polarion ALM
-Export-Package: ch.sbb.polarion.extension.docx_exporter,
- ch.sbb.polarion.extension.docx_exporter.converter,
+Export-Package: ch.sbb.polarion.extension.docx_exporter.converter,
  ch.sbb.polarion.extension.docx_exporter.rest.model,
  ch.sbb.polarion.extension.docx_exporter.rest.model.conversion
