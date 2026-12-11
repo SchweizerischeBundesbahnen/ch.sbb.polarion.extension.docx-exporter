@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.0.1](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v6.0.0...v6.0.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency @trivago/prettier-plugin-sort-imports to v6.1.0 ([ed03dc5](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/ed03dc502f3582886963e63a38aeef3718036441))
+* **deps:** update dependency jakarta.xml.bind:jakarta.xml.bind-api to v4.0.6 ([96de5c7](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/96de5c7cc81a3addd10ebf194968007fd9bcbb54))
+* **deps:** update dependency node-html-parser to v9.0.12 ([f2f8668](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f2f8668c702e05954e2d95535e411b4b642a06d7))
+* **deps:** update dependency node-html-parser to v9.0.14 ([73524ea](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/73524ead2984805f5f695f595bf4c53574c3d78e))
+* **deps:** update dependency node-html-parser to v9.0.15 ([c2610ca](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/c2610ca2681e538740f988f4b4229918bc4197f0))
+* **deps:** update docx4j.version to v17.3.8 ([ca7e680](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/ca7e6805c8010ca1bc9b9aa9515b4aefa5b8f9fa))
+* update generic to 17.0.4 ([#513](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/513)) ([5f136ac](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/5f136ac096ceff5d1d9978ea50ee078f1594158f))
+
 ## [6.0.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.8.0...v6.0.0) (2026-12-07)
 
 
