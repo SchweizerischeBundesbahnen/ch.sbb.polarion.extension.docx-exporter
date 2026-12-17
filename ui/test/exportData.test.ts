@@ -66,6 +66,39 @@ describe('loading the panel data', () => {
     ]);
   });
 
+  it('asks for the style packages of the revision the document is open at', async () => {
+    const fetchMock = installFetchMock(baseRoutes());
+
+    await loadPanelData(sendRequest, { ...SAMPLE_DOCUMENT, baselineRevision: '6749', revision: '112' });
+
+    const call = fetchMock.mock.calls.find(([url]) => String(url).includes('suitable-names'))!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual([
+      { projectId: 'elibrary', spaceId: 'Default Space', documentName: 'Cross Link Issue', revision: '112' },
+    ]);
+  });
+
+  it('asks for the style packages of the document as the collection it is open from holds it', async () => {
+    const fetchMock = installFetchMock(baseRoutes());
+
+    await loadPanelData(sendRequest, { ...SAMPLE_DOCUMENT, collection: 'drivepilot/3' });
+
+    const call = fetchMock.mock.calls.find(([url]) => String(url).includes('suitable-names'))!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual([
+      { projectId: 'elibrary', spaceId: 'Default Space', documentName: 'Cross Link Issue', collection: 'drivepilot/3' },
+    ]);
+  });
+
+  it('asks for the style packages of the baseline when the document names no revision of its own', async () => {
+    const fetchMock = installFetchMock(baseRoutes());
+
+    await loadPanelData(sendRequest, { ...SAMPLE_DOCUMENT, baselineRevision: '6749' });
+
+    const call = fetchMock.mock.calls.find(([url]) => String(url).includes('suitable-names'))!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual([
+      { projectId: 'elibrary', spaceId: 'Default Space', documentName: 'Cross Link Issue', revision: '6749' },
+    ]);
+  });
+
   it('names the document in the file name request without saying what type it is', async () => {
     // ExportParams.java has no `documentType`, and the panel only ever exports a Live Document.
     const fetchMock = installFetchMock(baseRoutes());
