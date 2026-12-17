@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.8.1](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.8.0...v5.8.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency eslint to v10.16.0 ([#506](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/506)) ([f41a167](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f41a167c8a8e517c40fd4ab2540d1b416beb35b9))
+* **deps:** update dependency org.awaitility:awaitility to v4.4.0 ([#508](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/508)) ([f4523a8](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/f4523a865e2fe5e368e14eadc7d344e6e89a729d))
+* **deps:** update docx4j.version to v17.3.7 ([#504](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/504)) ([2ad2a04](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/2ad2a04543f200fc38ac7a1a557995b66bfcd2c8))
+* match style packages against the opened revision of a document ([#519](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/519)) ([06d2aa2](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/commit/06d2aa2758b0a3162f078db68c923177ac663456)), closes [#517](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/issues/517)
+
 ## [5.8.0](https://github.com/SchweizerischeBundesbahnen/ch.sbb.polarion.extension.docx-exporter/compare/v5.7.0...v5.8.0) (2026-12-02)
 
 
