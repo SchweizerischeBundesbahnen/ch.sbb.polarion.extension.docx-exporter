@@ -1,5 +1,6 @@
 package ch.sbb.polarion.extension.docx_exporter.service;
 
+import ch.sbb.polarion.extension.generic.service.PolarionCollectionExecutor;
 import ch.sbb.polarion.extension.generic.service.PolarionService;
 import ch.sbb.polarion.extension.generic.settings.GenericNamedSettings;
 import ch.sbb.polarion.extension.generic.settings.NamedSettings;
@@ -19,7 +20,10 @@ import ch.sbb.polarion.extension.docx_exporter.util.WildcardUtils;
 import com.polarion.alm.projects.IProjectService;
 import com.polarion.alm.shared.api.model.baselinecollection.BaselineCollection;
 import com.polarion.alm.shared.api.model.baselinecollection.BaselineCollectionReference;
+import com.polarion.alm.shared.api.model.document.DocumentReference;
+import com.polarion.alm.shared.api.model.space.SpaceReference;
 import com.polarion.alm.shared.api.transaction.ReadOnlyTransaction;
+import com.polarion.alm.shared.api.transaction.TransactionalExecutor;
 import com.polarion.alm.tracker.ITestManagementService;
 import com.polarion.alm.tracker.ITrackerService;
 import com.polarion.alm.tracker.model.IModule;
@@ -114,8 +118,9 @@ public class DocxExporterPolarionService extends PolarionService {
         // if user mixes items from different projects then we can use only 'default'-level style packages
         String stylePackageScope = ScopeUtils.getScopeFromProject(docIdentifiers.stream().map(DocIdentifier::getProjectId).distinct().count() == 1 ? docIdentifiers.get(0).getProjectId() : GenericNamedSettings.DEFAULT_SCOPE);
         Collection<SettingName> stylePackageNames = stylePackageSettings.readNames(stylePackageScope);
-        List<SettingName> names = stylePackageNames.stream().filter(stylePackageName -> docIdentifiers.stream().allMatch(
-                i -> isStylePackageSuitable(i.getProjectId(), i.getSpaceId(), i.getDocumentName(), stylePackageSettings, stylePackageScope, stylePackageName))).toList();
+        List<DocIdentifier> resolvedIdentifiers = docIdentifiers.stream().map(this::atCollectionRevision).toList();
+        List<SettingName> names = stylePackageNames.stream().filter(stylePackageName -> resolvedIdentifiers.stream().allMatch(
+                i -> isStylePackageSuitable(i, stylePackageSettings, stylePackageScope, stylePackageName))).toList();
         Map<SettingName, Float> weightsMap = new HashMap<>();
         names.forEach(name -> weightsMap.put(name, stylePackageSettings.read(name.getScope(), SettingId.fromName(name.getName()), null).getWeight()));
         return names.stream().sorted((o1, o2) -> {
@@ -124,8 +129,31 @@ public class DocxExporterPolarionService extends PolarionService {
         }).toList();
     }
 
+    /**
+     * A document opened from a collection has no revision of its own: the collection holds it at one, which the export
+     * reads too, see {@code ModelObjectProvider.getDocument}.
+     */
+    private @NotNull DocIdentifier atCollectionRevision(@NotNull DocIdentifier docIdentifier) {
+        String projectId = docIdentifier.getProjectId();
+        String spaceId = docIdentifier.getSpaceId();
+        if (docIdentifier.getRevision() != null || StringUtils.isEmpty(docIdentifier.getCollection())
+                || StringUtils.isEmpty(projectId) || StringUtils.isEmpty(spaceId) || StringUtils.isEmpty(docIdentifier.getDocumentName())) {
+            return docIdentifier;
+        }
+        DocumentReference document = new DocumentReference(new SpaceReference(projectId, spaceId), docIdentifier.getDocumentName());
+        String revision = TransactionalExecutor.executeSafelyInReadOnlyTransaction(transaction ->
+                PolarionCollectionExecutor.resolveDocument(projectId, docIdentifier.getCollection(), document, transaction).requestedRevision());
+        return DocIdentifier.builder()
+                .projectId(projectId)
+                .spaceId(spaceId)
+                .documentName(docIdentifier.getDocumentName())
+                .revision(revision)
+                .collection(docIdentifier.getCollection())
+                .build();
+    }
+
     @SuppressWarnings("unchecked")
-    private boolean isStylePackageSuitable(@Nullable String projectId, @NotNull String spaceId, @NotNull String documentName,
+    private boolean isStylePackageSuitable(@NotNull DocIdentifier docIdentifier,
                                            @NotNull StylePackageSettings stylePackageSettings, @NotNull String stylePackageScope, @NotNull SettingName stylePackageName) {
         StylePackageModel model = stylePackageSettings.read(stylePackageScope, SettingId.fromName(stylePackageName.getName()), null);
 
@@ -133,9 +161,11 @@ public class DocxExporterPolarionService extends PolarionService {
             return true;
         } else {
             IDataService dataService = getTrackerService().getDataService();
-            IPObjectList<IModule> suitableDocuments = dataService.searchInstances(IModule.PROTO, model.getMatchingQuery(), "name");
+            IPObjectList<IModule> suitableDocuments = docIdentifier.getRevision() != null
+                    ? dataService.searchInstancesInBaseline(IModule.PROTO, model.getMatchingQuery(), "name", docIdentifier.getRevision())
+                    : dataService.searchInstances(IModule.PROTO, model.getMatchingQuery(), "name");
             for (IModule suitableDocument : suitableDocuments) {
-                if (sameDocument(projectId, spaceId, documentName, suitableDocument)) {
+                if (sameDocument(docIdentifier.getProjectId(), docIdentifier.getSpaceId(), docIdentifier.getDocumentName(), suitableDocument)) {
                     return true;
                 }
             }
