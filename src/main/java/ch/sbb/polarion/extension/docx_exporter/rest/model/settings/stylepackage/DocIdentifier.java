@@ -9,6 +9,7 @@ import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 @Data
 @Builder
@@ -28,4 +29,14 @@ public class DocIdentifier {
 
     @Schema(description = "Document name")
     private @NotNull String documentName;
+
+    @Schema(description = "The revision the document is open at, or the baseline revision. Matching queries run against HEAD when it is omitted")
+    private @Nullable String revision;
+
+    @Schema(description = "The collection the document is open from, as ExportParams.collection names it. Without a revision, matching queries run at the revision the collection holds the document at")
+    private @Nullable String collection;
+
+    public DocIdentifier(@NotNull String projectId, @NotNull String spaceId, @NotNull String documentName) {
+        this(projectId, spaceId, documentName, null, null);
+    }
 }
